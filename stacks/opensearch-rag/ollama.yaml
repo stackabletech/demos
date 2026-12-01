@@ -9,6 +9,20 @@ metadata:
     app.kubernetes.io/instance: ollama
 automountServiceAccountToken: true
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ollama-data
+  labels:
+    app.kubernetes.io/name: ollama
+    app.kubernetes.io/instance: ollama
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+---
 # Source: ollama/templates/service.yaml
 apiVersion: v1
 kind: Service
@@ -58,7 +72,7 @@ spec:
         - name: ollama
           securityContext:
             {}
-          image: "ollama/ollama:latest"
+          image: "ollama/ollama:0.40.19"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -72,10 +86,10 @@ spec:
           resources:
             limits:
               cpu: 8000m
-              memory: 16Gi
-            requests:
-              cpu: 4000m
               memory: 10Gi
+            requests:
+              cpu: 2000m
+              memory: 8Gi
           volumeMounts:
             - name: ollama-data
               mountPath: /root/.ollama
@@ -108,9 +122,10 @@ spec:
                       sleep 5
                     done
 
-                    /bin/ollama pull  nomic-embed-text:v1.5
-                    /bin/ollama pull  "{{ ollamaLlmModel }}"
+                    for model in nomic-embed-text:v1.5 "{{ ollamaLlmModel }}"; do
+                      /bin/ollama show "$model" > /dev/null 2>&1 || /bin/ollama pull "$model" || true
+                    done
       volumes:
         - name: ollama-data
-          emptyDir:
-            sizeLimit: 20Gi
+          persistentVolumeClaim:
+            claimName: ollama-data

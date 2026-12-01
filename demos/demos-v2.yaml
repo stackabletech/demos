@@ -171,7 +171,7 @@ demos:
     supportedNamespaces: []
     resourceRequests:
       cpu: 6000m # Measured 5600m
-      memory: 21Gi
+      memory: 8Gi
       pvc: 60Gi # 50Gi for Garage
   trino-taxi-data:
     description: Demo loading 2.5 years of New York taxi data into S3 bucket, creating a Trino table and a Superset dashboard
@@ -304,13 +304,13 @@ demos:
       - jupyterlab
       - semantic-search
     manifests:
-      - plainYaml: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/demos/opensearch-rag/load-embeddings-from-git.yaml
+      - plainYaml: demos/opensearch-rag/load-embeddings-from-git.yaml
     supportedNamespaces: []
     resourceRequests:
-      cpu: 8000m
-      memory: 16Gi
-      pvc: 10Gi
+      cpu: 4000m
+      memory: 12Gi
+      pvc: 31Gi
     parameters:
       - name: branch
         description: Git branch to download demo files from
-        default: main
+        default: release-26.11

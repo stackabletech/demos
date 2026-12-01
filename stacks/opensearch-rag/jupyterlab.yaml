@@ -31,9 +31,11 @@ spec:
         # {% endif %}
     spec:
       serviceAccountName: default
+      securityContext:
+        fsGroup: 100
       containers:
         - name: jupyterlab
-          image: quay.io/jupyter/scipy-notebook:latest
+          image: quay.io/jupyter/scipy-notebook:2026-11-30
           imagePullPolicy: IfNotPresent
           command:
             - bash
@@ -74,19 +76,39 @@ spec:
               name: notebook
       initContainers:
         - name: download-notebook
-          image: quay.io/jupyter/scipy-notebook:latest
+          image: quay.io/jupyter/scipy-notebook:2026-11-30
+          imagePullPolicy: IfNotPresent
           command:
             - bash
           args:
+            - -euo
+            - pipefail
             - -c
-            - curl https://raw.githubusercontent.com/stackabletech/demos/{{ branch }}/stacks/opensearch-rag/opensearch-rag.ipynb -o /home/jovyan/opensearch-rag.ipynb
+            - |
+              if [ ! -f /home/jovyan/opensearch-rag.ipynb ]; then
+                curl -fsSL https://raw.githubusercontent.com/stackabletech/demos/{{ branch }}/stacks/opensearch-rag/opensearch-rag.ipynb -o /home/jovyan/opensearch-rag.ipynb
+              fi
+              if ! python -c 'import opensearchpy' 2>/dev/null; then
+                pip install --user --no-cache-dir -q opensearch-py requests urllib3
+              fi
           volumeMounts:
             - mountPath: /home/jovyan
               name: notebook
       volumes:
         - name: notebook
-          emptyDir:
-            sizeLimit: 500Mi
+          persistentVolumeClaim:
+            claimName: jupyterlab-home
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: jupyterlab-home
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
 ---
 apiVersion: v1
 kind: Service

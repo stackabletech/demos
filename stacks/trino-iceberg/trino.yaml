@@ -61,7 +61,16 @@ spec:
           min: "500m"
           max: "2"
         memory:
-          limit: '4Gi'
+          limit: '2Gi'
+    podOverrides:
+      spec:
+        initContainers:
+          - name: prepare
+            resources:
+              requests:
+                memory: 256Mi
+              limits:
+                memory: 1Gi
     roleGroups:
       default:
         replicas: 1
@@ -74,7 +83,16 @@ spec:
           min: "1"
           max: "4"
         memory:
-          limit: '8Gi'
+          limit: '4Gi'
+    podOverrides:
+      spec:
+        initContainers:
+          - name: prepare
+            resources:
+              requests:
+                memory: 256Mi
+              limits:
+                memory: 1Gi
     roleGroups:
       default:
         replicas: 1

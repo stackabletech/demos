@@ -416,15 +416,15 @@ stacks:
       - garage
       - s3
     manifests:
-      - plainYaml: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/stacks/_templates/garage.yaml
-      - helmChart: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/stacks/_templates/postgresql-hive-iceberg.yaml
-      - plainYaml: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/stacks/trino-iceberg/s3-connection.yaml
-      - plainYaml: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/stacks/trino-iceberg/hive-metastores.yaml
-      - plainYaml: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/stacks/trino-iceberg/trino.yaml
+      - plainYaml: stacks/_templates/garage.yaml
+      - helmChart: stacks/_templates/postgresql-hive-iceberg.yaml
+      - plainYaml: stacks/trino-iceberg/s3-connection.yaml
+      - plainYaml: stacks/trino-iceberg/hive-metastores.yaml
+      - plainYaml: stacks/trino-iceberg/trino.yaml
     supportedNamespaces: []
     resourceRequests:
       cpu: 6000m # Measured 5600m
-      memory: 21Gi
+      memory: 8Gi
       pvc: 60Gi # 50Gi for Garage
     parameters:
       - name: trinoAdminPassword
@@ -675,15 +675,15 @@ stacks:
       - ai
       - llm
     manifests:
-      - plainYaml: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/stacks/opensearch-rag/opensearch.yaml
-      - plainYaml: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/stacks/opensearch-rag/ollama.yaml
-      - plainYaml: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/stacks/opensearch-rag/jupyterlab.yaml
-      - helmChart: https://raw.githubusercontent.com/stackabletech/demos/release-26.11/stacks/_templates/opensearch-dashboards.yaml
+      - plainYaml: stacks/opensearch-rag/opensearch.yaml
+      - plainYaml: stacks/opensearch-rag/ollama.yaml
+      - plainYaml: stacks/opensearch-rag/jupyterlab.yaml
+      - helmChart: stacks/_templates/opensearch-dashboards.yaml
     supportedNamespaces: []
     resourceRequests:
-      cpu: 8000m
-      memory: 16Gi
-      pvc: 10Gi
+      cpu: 4000m
+      memory: 12Gi
+      pvc: 31Gi
     parameters:
       - name: openSearchAdminPassword
         description: Password of the OpenSearch admin user
@@ -705,4 +705,4 @@ stacks:
         default: llama3.1:8b
       - name: branch
         description: Git branch to download demo files from
-        default: main
+        default: release-26.11
