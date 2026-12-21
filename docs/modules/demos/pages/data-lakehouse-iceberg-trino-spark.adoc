@@ -1,5 +1,5 @@
 = data-lakehouse-iceberg-trino-spark
-:description: This demo shows a data workload with real-world data volumes using Trino, Kafka, Spark, NiFi, Superset and OPA.
+:description: Demo of an Apache Iceberg lakehouse with real-world data volumes, covering Trino, Apache Spark, Apache Kafka, Apache NiFi, Apache Superset and OPA.
 
 :demo-code: https://github.com/stackabletech/demos/blob/main/demos/data-lakehouse-iceberg-trino-spark/create-spark-ingestion-job.yaml
 :iceberg-table-maintenance: https://iceberg.apache.org/docs/latest/spark-procedures/#metadata-management
