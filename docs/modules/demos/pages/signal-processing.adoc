@@ -1,5 +1,5 @@
 = signal-processing
-:description: Install a Kubernetes demo to process time-series data using Apache NiFi, TimescaleDB, Grafana, and JupyterHub for real-time insights.
+:description: Demo of time-series processing, covering Apache NiFi ingesting data into TimescaleDB, outlier detection in JupyterHub and Grafana dashboards.
 
 :k8s-cpu: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#cpu
 

@@ -1,5 +1,5 @@
 = Demos
-:description: Explore Stackable demos showcasing data platform architectures. Includes external components for evaluation.
+:description: Overview of the Stackable demos, end-to-end examples of data platform architectures, some with components outside the Stackable commercial offering.
 
 The pages in this section guide you on how to use the demos provided by Stackable.
 To install a demo follow the xref:management:stackablectl:quickstart.adoc[quickstart guide] or have a look at the xref:management:stackablectl:commands/demo.adoc[demo command].
