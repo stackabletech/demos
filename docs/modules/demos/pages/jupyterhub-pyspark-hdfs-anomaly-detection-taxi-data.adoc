@@ -1,4 +1,5 @@
 = jupyterhub-pyspark-hdfs-anomaly-detection-taxi-data
+:description: Demo of anomaly detection on NYC taxi data from a JupyterLab notebook, covering model training with Spark Connect on data stored in Apache HDFS.
 
 :scikit-lib: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html
 :k8s-cpu: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#cpu
