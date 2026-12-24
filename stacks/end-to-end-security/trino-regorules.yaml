@@ -1879,8 +1879,8 @@ data:
     match_entire(pattern, value) if {
       pattern != `.*`
 
-      # Add the anchors ^ and $
-      pattern_with_anchors := concat("", ["^", pattern, "$"])
+      # Without the group, the anchors would only apply to the first and last alternative of "a|b".
+      pattern_with_anchors := concat("", ["^(?:", pattern, ")$"])
 
       regex.match(pattern_with_anchors, value)
     }
