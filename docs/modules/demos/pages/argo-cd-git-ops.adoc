@@ -1,5 +1,5 @@
 = argo-cd-git-ops
-:description: Deploy Stackable operators and products with ArgoCD. Sync manifests and secrets from Git.
+:description: Demo of GitOps with Argo CD, covering Stackable operators and products synced from Git, Sealed Secrets, an Apache Airflow DAG and S3 storage on Garage.
 
 :k8s-cpu: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#cpu
 :argo-cd: https://argoproj.github.io/cd/

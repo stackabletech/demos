@@ -1,5 +1,5 @@
 = trino-taxi-data
-:description: Install and demo Trino with NYC taxi data: Query with SQL, visualize with Superset, and explore data in S3 and Trino on Kubernetes.
+:description: Demo of NYC taxi data in Trino, covering SQL queries on data in S3 with a Hive metastore, and Apache Superset dashboards built on top of them.
 
 :superset-docs: https://superset.apache.org/docs/creating-charts-dashboards/creating-your-first-dashboard#creating-charts-in-explore-view
 :nyc-website: https://www1.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf

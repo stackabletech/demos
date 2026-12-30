@@ -1,5 +1,5 @@
 = logging
-:description: Deploy a logging stack with OpenSearch, Vector, and Zookeeper for log data analysis using OpenSearch Dashboards in Kubernetes.
+:description: Demo of a logging stack on Kubernetes, covering Vector collecting Apache ZooKeeper logs into OpenSearch and exploring them in OpenSearch Dashboards.
 
 :k8s-cpu: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#cpu
 :opensearch-data-streams: https://docs.opensearch.org/latest/im-plugin/data-streams/

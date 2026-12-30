@@ -1,4 +1,5 @@
 = jupyterhub-keycloak
+:description: Demo of JupyterHub with Keycloak authentication on Kubernetes, covering Apache Spark clusters started from notebooks and S3 storage on Garage.
 
 :k8s-cpu: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#cpu
 :spark-pkg: https://spark.apache.org/docs/latest/api/python/user_guide/python_packaging.html

@@ -1,5 +1,5 @@
 = spark-k8s-anomaly-detection-taxi-data
-:description: Deploy a Kubernetes-based Spark demo for anomaly detection using the popular New York taxi dataset, featuring Trino, Spark, S3, and Superset.
+:description: Demo of anomaly detection on NYC taxi data with an Apache Spark job, covering data in S3, Trino for SQL access to the results and Apache Superset dashboards.
 
 :scikit-lib: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html
 :k8s-cpu: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#cpu

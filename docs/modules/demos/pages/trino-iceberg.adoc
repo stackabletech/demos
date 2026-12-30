@@ -1,5 +1,5 @@
 = trino-iceberg
-:description: Install and explore Trino with Apache Iceberg for efficient SQL queries and scalable data management in a demo environment.
+:description: Demo of Trino with Apache Iceberg, covering lakehouse tables created from the TPC-H dataset and queries that show what Iceberg adds over plain tables.
 
 :k8s-cpu: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#cpu
 :tcph-spec: https://www.tpc.org/tpc_documents_current_versions/pdf/tpc-h_v3.0.1.pdf

@@ -1,5 +1,5 @@
 = airflow-scheduled-job
-:description: This demo installs Airflow with Postgres, Kafka and OPA on Kubernetes, showcasing DAG scheduling, job runs, and status verification via the Airflow UI.
+:description: Demo of scheduled Apache Airflow jobs on Kubernetes, covering DAG runs on a schedule and triggered by Apache Kafka, with OPA for user authorization.
 
 Install this demo on an existing Kubernetes cluster:
 

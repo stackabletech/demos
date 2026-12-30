@@ -1,5 +1,5 @@
 = end-to-end-security
-:description: This demo showcases end-to-end security in Stackable Data Platform with OPA, featuring row/column access control, OIDC, Kerberos, and flexible group policies.
+:description: Demo of end-to-end security on the Stackable Data Platform, covering OIDC with Keycloak, Kerberos, OPA rules for row and column access, and audit logs.
 
 :k8s-cpu: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#cpu
 :rego: https://www.openpolicyagent.org/docs/latest/policy-language/

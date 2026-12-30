@@ -1,5 +1,5 @@
 = opensearch-rag
-:description: Deploy a RAG (Retrieval Augmented Generation) demo with OpenSearch vector search and Llama 3.1 8B for semantic question answering in Kubernetes.
+:description: Demo of Retrieval Augmented Generation with OpenSearch vector search, covering embeddings and Llama 3.1 8B in Ollama, run from a JupyterLab notebook.
 
 :k8s-cpu: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/#cpu
 :opensearch-vector: https://opensearch.org/platform/vector-engine/
